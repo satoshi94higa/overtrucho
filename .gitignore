@@ -1,0 +1,5 @@
+node_modules/
+*.log
+temp/
+dist/
+packages/cep-extension/client/config.json

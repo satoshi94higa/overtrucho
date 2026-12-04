@@ -1,0 +1,70 @@
+{
+  "id": "com.overtrucho.ps",
+  "name": "Overtrucho",
+  "version": "0.5.5",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": {
+    "app": "PS",
+    "minVersion": "24.0.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "overtruchoPanel",
+      "label": {
+        "default": "Overtrucho"
+      },
+      "minimumSize": {
+        "width": 58,
+        "height": 54
+      },
+      "maximumSize": {
+        "width": 900,
+        "height": 1200
+      },
+      "preferredDockedSize": {
+        "width": 250,
+        "height": 290
+      },
+      "preferredFloatingSize": {
+        "width": 250,
+        "height": 290
+      },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/icon-dark.png",
+          "scale": [1, 2],
+          "theme": ["darkest", "dark"]
+        },
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/icon-light.png",
+          "scale": [1, 2],
+          "theme": ["lightest", "light", "all"]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/icon-dark.png",
+      "scale": [1, 2],
+      "theme": ["darkest", "dark", "lightest", "light", "all"]
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": "all"
+    },
+    "localFileSystem": "fullAccess",
+    "launchProcess": {
+      "schemes": ["http", "https"]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overtrucho</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="mode-full">
+  <div class="panel">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-dot" id="hubDot" title="Conectando..."></span>
+        <span class="brand-name">OVERTRUCHO</span>
+        <span class="app-pill" id="appPill">--</span>
+      </div>
+      <div class="top-actions">
+        <span class="hub-status" id="hubStatus">Conectando...</span>
+        <button id="btnStartHub" class="icon-btn" title="Iniciar / Reconectar Hub" type="button">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/><path d="M13.5 2.5v3h-3"/></svg>
+        </button>
+        <a id="dashboardLink" class="icon-btn" href="#" title="Abrir Dashboard del Hub">
+          <svg viewBox="0 0 16 16" class="ico"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="target-bar">
+      <select id="targetSelect" class="select" title="Aplicación destino"></select>
+    </div>
+
+    <div id="aiControls" class="controls hidden">
+      <div class="action-group">
+        <button id="btnPush" class="btn-primary" type="button" title="Enviar selección al destino">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M3 8h9"/><path d="M8.5 4.5 12 8l-3.5 3.5"/><path d="M13.5 3v10"/></svg>
+          <span class="btn-lbl" id="btnPushLabel">Push → AE</span>
+        </button>
+
+        <div class="secondary-row">
+          <button id="btnCreateComp" class="btn-sec" type="button" title="Crear Comp / Documento desde Artboard">
+            <svg viewBox="0 0 16 16" class="ico"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/><path d="M8 6v4"/><path d="M6 8h4"/></svg>
+            <span class="btn-lbl" id="btnCompLabel">Comp</span>
+          </button>
+          <button id="btnPushGuides" class="btn-sec" type="button" title="Enviar Guías a After Effects">
+            <svg viewBox="0 0 16 16" class="ico"><path d="M5.5 2v12"/><path d="M10.5 2v12"/><path d="M2 5.5h12"/><path d="M2 10.5h12"/></svg>
+            <span class="btn-lbl">Guides</span>
+          </button>
+          <button id="btnPushSwatches" class="btn-sec" type="button" title="Enviar Paleta de Colores usados a After Effects">
+            <svg viewBox="0 0 16 16" class="ico"><circle cx="5.5" cy="5.5" r="2.2"/><circle cx="10.8" cy="6.2" r="2.2"/><circle cx="7.8" cy="10.8" r="2.2"/></svg>
+            <span class="btn-lbl">Swatches</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="strip-sep"></div>
+
+      <div class="chips-grid">
+        <button type="button" id="chkSplitShapes" class="chip-btn" data-active="true" title="Split Shapes: una capa por cada elemento">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M8 2.5 13.5 5.5 8 8.5 2.5 5.5Z"/><path d="M2.5 8.5 8 11.5l5.5-3"/><path d="M2.5 11.2 8 14.2l5.5-3"/></svg>
+          <span class="btn-lbl">Split</span>
+        </button>
+        <button type="button" id="chkCenterAnchor" class="chip-btn" data-active="true" title="Center Anchor: centrar punto de anclaje">
+          <svg viewBox="0 0 16 16" class="ico"><circle cx="8" cy="8" r="3.5"/><path d="M8 2v2"/><path d="M8 12v2"/><path d="M2 8h2"/><path d="M12 8h2"/></svg>
+          <span class="btn-lbl">Anchor</span>
+        </button>
+        <button type="button" id="chkParametric" class="chip-btn" data-active="true" title="Parametric Shapes: detectar rectángulos y elipses nativos">
+          <svg viewBox="0 0 16 16" class="ico"><rect x="2.5" y="4.5" width="6.5" height="6.5" rx="1.2"/><circle cx="10.8" cy="8.8" r="3.2"/></svg>
+          <span class="btn-lbl">Param</span>
+        </button>
+        <div class="chip-combo" title="Rasterize PNG y escala">
+          <button type="button" id="chkRasterize" class="chip-btn chip-grow" data-active="false" title="Rasterize: exportar selección como PNG transparente">
+            <svg viewBox="0 0 16 16" class="ico"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><circle cx="5.8" cy="6.2" r="1.1"/><path d="M3.5 11.5 7 8l2.5 2.3 1.8-1.6 2 2.8"/></svg>
+            <span class="btn-lbl">PNG</span>
+          </button>
+          <select id="selRasterScale" class="mini-select" title="Escala PNG">
+            <option value="1">1x</option>
+            <option value="2" selected>2x</option>
+            <option value="3">3x</option>
+          </select>
+        </div>
+        <button type="button" id="chkUpdateMode" class="chip-btn chip-update chip-span2" data-active="false" title="Update Existing: actualizar capa existente manteniendo animaciones">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M13 6.5A5 5 0 0 0 4.5 4.2L3 5.5"/><path d="M3 2.8v2.7h2.7"/><path d="M3 9.5a5 5 0 0 0 8.5 2.3L13 10.5"/><path d="M13 13.2v-2.7h-2.7"/></svg>
+          <span class="btn-lbl">Update Existing</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="aeControls" class="controls hidden">
+      <div class="ae-meta">
+        <span class="ae-meta-dot"></span>
+        <span class="ae-meta-text" id="aeDocName">Listo para transferir</span>
+      </div>
+
+      <div class="action-group">
+        <button id="btnPull" class="btn-primary" type="button" title="Enviar capas seleccionadas al destino">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M13 8H4"/><path d="M7.5 4.5 4 8l3.5 3.5"/><path d="M2.5 3v10"/></svg>
+          <span class="btn-lbl" id="btnPullLabel">Pull → AI</span>
+        </button>
+        <button id="btnCreateArtboard" class="btn-sec" type="button" title="Crear Artboard / Documento desde Composición">
+          <svg viewBox="0 0 16 16" class="ico"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/><path d="M8 6v4"/><path d="M6 8h4"/></svg>
+          <span class="btn-lbl" id="btnArtboardLabel">Artboard</span>
+        </button>
+      </div>
+
+      <div class="strip-sep"></div>
+
+      <div class="chips-grid chips-ae">
+        <button type="button" id="chkAeUpdateMode" class="chip-btn chip-update chip-span2" data-active="false" title="Update Existing: actualizar capa existente en destino">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M13 6.5A5 5 0 0 0 4.5 4.2L3 5.5"/><path d="M3 2.8v2.7h2.7"/><path d="M3 9.5a5 5 0 0 0 8.5 2.3L13 10.5"/><path d="M13 13.2v-2.7h-2.7"/></svg>
+          <span class="btn-lbl">Update Existing</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="status-footer">
+      <div id="statusLog" class="status-log" title="Inicializando panel...">Inicializando panel...</div>
+    </footer>
+  </div>
+
+  <script src="./CSInterface.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

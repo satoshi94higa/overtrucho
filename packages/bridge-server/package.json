@@ -1,0 +1,14 @@
+{
+  "name": "@overtrucho/bridge-server",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Hub local HTTP y WebSocket para enrutar transferencias entre aplicaciones de Adobe Creative Cloud.",
+  "main": "./src/hub.js",
+  "bin": {
+    "overtrucho-hub": "./src/server.js"
+  },
+  "dependencies": {
+    "@overtrucho/protocol": "*",
+    "ws": "^8.18.0"
+  }
+}

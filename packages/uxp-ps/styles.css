@@ -1,0 +1,505 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1c1d21;
+  color: #eceef2;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.ico {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  height: 100vh;
+  width: 100%;
+  background-color: #1c1d21;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid #363942;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.logo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #ff9f0a;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
+.logo-dot.ok { background-color: #34c759; }
+.logo-dot.err { background-color: #ff453a; }
+
+.brand-name {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  color: #9298a3;
+  margin-right: 5px;
+  white-space: nowrap;
+}
+
+.app-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: #1f3952;
+  color: #6ec2ff;
+  flex-shrink: 0;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hub-status {
+  font-size: 10px;
+  color: #9298a3;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid #363942;
+  background-color: #26282e;
+  color: #a5abb6;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background-color: #30333b;
+  color: #eceef2;
+}
+
+.icon-btn .ico {
+  width: 13px;
+  height: 13px;
+}
+
+/* Target Bar */
+.target-bar {
+  display: flex;
+  margin-bottom: 7px;
+  flex-shrink: 0;
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid #363942;
+  background-color: #26282e;
+  color: #eceef2;
+  font-size: 11px;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.action-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 7px;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #ff7657;
+  border-radius: 6px;
+  background-color: #ff5a36;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+
+.btn-primary .ico {
+  margin-right: 6px;
+}
+
+.btn-primary:hover {
+  background-color: #ff6e4e;
+}
+
+.secondary-row {
+  display: flex;
+  align-items: center;
+}
+
+.btn-sec {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 27px;
+  padding: 0 5px;
+  border: 1px solid #3b3f4a;
+  border-radius: 5px;
+  background-color: #26282e;
+  color: #eceef2;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.btn-sec + .btn-sec {
+  margin-left: 5px;
+}
+
+.btn-sec .ico {
+  margin-right: 4px;
+}
+
+.btn-sec:hover {
+  background-color: #30333b;
+}
+
+.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.strip-sep {
+  display: none;
+  background-color: #363942;
+  flex-shrink: 0;
+}
+
+/* Option Chips (Flexbox 2-column wrap for UXP) */
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.chip-half {
+  width: 48.5%;
+  margin-bottom: 5px;
+}
+
+.chip-full {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.chip-combo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.chip-grow {
+  flex: 1;
+  min-width: 0;
+  margin-right: 3px;
+}
+
+.chip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid #3b3f4a;
+  background-color: #26282e;
+  color: #9ea4b0;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-btn .ico {
+  margin-right: 5px;
+}
+
+.chip-btn:hover {
+  background-color: #30333b;
+  color: #eceef2;
+}
+
+.chip-btn.is-active {
+  background-color: #3a2320;
+  border-color: #ff5a36;
+  color: #ffb19e;
+}
+
+.chip-btn.chip-update.is-active {
+  background-color: #193532;
+  border-color: #2dd4bf;
+  color: #6ee7d8;
+}
+
+.mini-select {
+  width: 40px;
+  height: 26px;
+  padding: 0 2px;
+  border-radius: 5px;
+  border: 1px solid #363942;
+  background-color: #26282e;
+  color: #eceef2;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* Status Footer */
+.status-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.status-log {
+  height: 24px;
+  line-height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background-color: #16171a;
+  border: 1px solid #363942;
+  font-size: 10px;
+  color: #9298a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-log.ok { color: #8fe3a6; }
+.status-log.err { color: #ff8c85; }
+
+/* ========= Responsive Mode: Narrow Vertical Toolbar (width < 175px) ========= */
+body.mode-narrow .panel {
+  padding: 6px 5px;
+  overflow-y: auto;
+}
+
+body.mode-narrow .topbar {
+  flex-direction: column;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+body.mode-narrow .brand {
+  margin-bottom: 5px;
+}
+
+body.mode-narrow .brand-name,
+body.mode-narrow .hub-status,
+body.mode-narrow .btn-lbl,
+body.mode-narrow .status-footer {
+  display: none;
+}
+
+body.mode-narrow .icon-btn:first-of-type {
+  margin-left: 0;
+}
+
+body.mode-narrow .select {
+  height: 22px;
+  padding: 0 3px;
+  font-size: 10px;
+}
+
+body.mode-narrow.mode-ultra-narrow .target-bar {
+  display: none;
+}
+
+body.mode-narrow .secondary-row {
+  flex-direction: column;
+}
+
+body.mode-narrow .btn-sec {
+  width: 100%;
+  margin-left: 0;
+  margin-bottom: 4px;
+}
+
+body.mode-narrow .btn-sec + .btn-sec {
+  margin-left: 0;
+}
+
+body.mode-narrow .chip-half,
+body.mode-narrow .chip-full {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+body.mode-narrow .chip-combo {
+  flex-direction: column;
+}
+
+body.mode-narrow .chip-grow {
+  width: 100%;
+  margin-right: 0;
+  margin-bottom: 3px;
+}
+
+body.mode-narrow .mini-select {
+  width: 100%;
+  height: 20px;
+}
+
+body.mode-narrow .btn-primary,
+body.mode-narrow .btn-sec,
+body.mode-narrow .chip-btn {
+  padding: 0;
+  height: 28px;
+}
+
+body.mode-narrow .btn-primary .ico,
+body.mode-narrow .btn-sec .ico,
+body.mode-narrow .chip-btn .ico {
+  margin-right: 0;
+}
+
+/* ========= Responsive Mode: Horizontal Strip (height < 130px) ========= */
+body.mode-strip .panel {
+  flex-direction: row;
+  align-items: center;
+  padding: 5px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+body.mode-strip .topbar {
+  border-bottom: none;
+  border-right: 1px solid #363942;
+  padding-bottom: 0;
+  padding-right: 6px;
+  margin-bottom: 0;
+  margin-right: 6px;
+}
+
+body.mode-strip .brand-name,
+body.mode-strip .hub-status,
+body.mode-strip .btn-lbl,
+body.mode-strip .status-footer {
+  display: none;
+}
+
+body.mode-strip .target-bar {
+  width: 118px;
+  margin-bottom: 0;
+  margin-right: 6px;
+}
+
+body.mode-strip .controls {
+  flex-direction: row;
+  align-items: center;
+  flex: none;
+}
+
+body.mode-strip .action-group {
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+body.mode-strip .secondary-row {
+  flex-direction: row;
+}
+
+body.mode-strip .strip-sep {
+  display: block;
+  width: 1px;
+  height: 22px;
+  margin: 0 6px;
+}
+
+body.mode-strip .chips-wrap {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+body.mode-strip .chip-half,
+body.mode-strip .chip-full {
+  width: auto;
+  margin-bottom: 0;
+  margin-right: 4px;
+}
+
+body.mode-strip .btn-primary {
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  margin-bottom: 0;
+  margin-right: 5px;
+}
+
+body.mode-strip .btn-sec,
+body.mode-strip .chip-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+body.mode-strip .btn-primary .ico,
+body.mode-strip .btn-sec .ico,
+body.mode-strip .chip-btn .ico {
+  margin-right: 0;
+}
+
+body.mode-strip .chip-grow {
+  width: 28px;
+  margin-right: 2px;
+}
+
+body.mode-strip .mini-select {
+  width: 34px;
+  height: 28px;
+}

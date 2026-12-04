@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Overtrucho</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="app-ps mode-full">
+  <div class="panel">
+    <div class="topbar">
+      <div class="brand">
+        <span class="logo-dot" id="hubDot" title="Conectando..."></span>
+        <span class="brand-name">OVERTRUCHO</span>
+        <span class="app-pill">PS</span>
+      </div>
+      <div class="top-actions">
+        <span class="hub-status" id="hubStatus">Conectando...</span>
+        <div id="btnReconnect" class="icon-btn" role="button" tabindex="0" title="Reconectar Hub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 16 16" class="ico">
+            <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div id="dashboardLink" class="icon-btn" role="button" tabindex="0" title="Abrir Dashboard del Hub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 16 16" class="ico">
+            <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="9" y="9" width="4.5" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="target-bar">
+      <select id="targetSelect" class="select" title="Aplicación destino"></select>
+    </div>
+
+    <div class="controls">
+      <div class="action-group">
+        <div id="btnPush" class="btn-primary" role="button" tabindex="0" title="Enviar capas seleccionadas al destino">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+            <path d="M3 8h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.5 3v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-lbl" id="btnPushLabel">Push → AE</span>
+        </div>
+
+        <div class="secondary-row">
+          <div id="btnCreateComp" class="btn-sec" role="button" tabindex="0" title="Crear Comp / Artboard desde Lienzo o Artboard">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+              <rect x="2.5" y="3.5" width="11" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 6v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 8h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="btn-lbl" id="btnCompLabel">Comp</span>
+          </div>
+          <div id="btnPushGuides" class="btn-sec" role="button" tabindex="0" title="Enviar Guías a After Effects">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+              <path d="M5.5 2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M10.5 2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M2 5.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M2 10.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="btn-lbl">Guides</span>
+          </div>
+          <div id="btnPushSwatches" class="btn-sec" role="button" tabindex="0" title="Enviar Colores a After Effects">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+              <circle cx="5.5" cy="5.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="10.8" cy="6.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="7.8" cy="10.8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <span class="btn-lbl">Swatches</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-sep"></div>
+
+      <div class="chips-wrap">
+        <div id="chkSplitShapes" class="chip-btn chip-half is-active" role="button" tabindex="0" data-active="true" title="Split Shapes: una capa por cada elemento">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+            <path d="M8 2.5 13.5 5.5 8 8.5 2.5 5.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M2.5 8.5 8 11.5l5.5-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 11.2 8 14.2l5.5-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-lbl">Split</span>
+        </div>
+        <div id="chkCenterAnchor" class="chip-btn chip-half is-active" role="button" tabindex="0" data-active="true" title="Center Anchor: centrar punto de anclaje">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+            <circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 2v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8 12v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M2 8h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 8h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="btn-lbl">Anchor</span>
+        </div>
+        <div id="chkParametric" class="chip-btn chip-half is-active" role="button" tabindex="0" data-active="true" title="Parametric Shapes: detectar rectángulos y elipses nativos">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+            <rect x="2.5" y="4.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="10.8" cy="8.8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span class="btn-lbl">Param</span>
+        </div>
+        <div class="chip-combo chip-half" title="Rasterize PNG y escala">
+          <div id="chkRasterize" class="chip-btn chip-grow" role="button" tabindex="0" data-active="false" title="Rasterize: exportar capas como PNG transparente">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+              <rect x="2.5" y="3" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="5.8" cy="6.2" r="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M3.5 11.5 7 8l2.5 2.3 1.8-1.6 2 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-lbl">PNG</span>
+          </div>
+          <select id="selRasterScale" class="mini-select" title="Escala PNG">
+            <option value="1">1x</option>
+            <option value="2" selected>2x</option>
+            <option value="3">3x</option>
+          </select>
+        </div>
+        <div id="chkUpdateMode" class="chip-btn chip-update chip-full" role="button" tabindex="0" data-active="false" title="Update Existing: actualizar capa existente manteniendo estilos">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" class="ico">
+            <path d="M13 6.5A5 5 0 0 0 4.5 4.2L3 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 2.8v2.7h2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 9.5a5 5 0 0 0 8.5 2.3L13 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 13.2v-2.7h-2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-lbl">Update Existing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-footer">
+      <div id="statusLog" class="status-log" title="Inicializando panel UXP...">Inicializando panel UXP...</div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

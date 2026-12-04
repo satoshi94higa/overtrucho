@@ -1,0 +1,10 @@
+{
+  "name": "@overtrucho/protocol",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Esquema IR universal y utilidades de conversión para Overtrucho.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

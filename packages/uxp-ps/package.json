@@ -1,0 +1,7 @@
+{
+  "name": "@overtrucho/uxp-ps",
+  "version": "0.5.5",
+  "private": true,
+  "type": "commonjs",
+  "description": "Plugin UXP de Overtrucho para Adobe Photoshop 2027 (PHXS -> AEFT / ILST)."
+}

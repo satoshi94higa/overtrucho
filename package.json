@@ -1,0 +1,25 @@
+{
+  "name": "overtrucho",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Puente vectorial y de diseño para aplicaciones de Adobe Creative Cloud (Illustrator, After Effects, Photoshop).",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start:hub": "node packages/bridge-server/src/server.js",
+    "test": "node --test packages/protocol/test/*.test.js packages/bridge-server/test/*.test.js packages/uxp-ps/test/*.test.js",
+    "install:cep": "node scripts/install-cep.js",
+    "uninstall:cep": "node scripts/uninstall-cep.js",
+    "install:uxp:ps": "node scripts/install-uxp-ps.js",
+    "install:all": "node scripts/install-all.js",
+    "uninstall:all": "node scripts/uninstall-all.js",
+    "build:release": "node scripts/build-release.js",
+    "verify:ae": "node scripts/verify-ae-headless.js",
+    "verify:ae:phase2": "node scripts/verify-ae-phase2.js",
+    "verify:ae:phase3": "node scripts/verify-ae-phase3.js",
+    "verify:ae:phase4": "node scripts/verify-ae-phase4.js",
+    "verify:ae:phase5": "node scripts/verify-ae-phase5.js"
+  }
+}
