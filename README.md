@@ -46,6 +46,57 @@ Para desinstalar todo: ejecutá **`Desinstalar Overtrucho.bat`** o `npm.cmd run 
 
 ---
 
+## Tutorial paso a paso: Cómo usar Overtrucho
+
+### 1. Conectar las aplicaciones
+1. Abrí **After Effects** y abrí el panel `Ventana → Extensiones → Overtrucho`.
+   - Esperá unos segundos hasta que el punto superior se ponga **verde (`Hub activo`)**. El panel de AE inicia el servidor local automáticamente.
+2. Abrí **Illustrator** (`Ventana → Extensiones → Overtrucho`) y/o **Photoshop 2027** (`Plugins → Overtrucho`).
+3. En el desplegable **Destino** arriba del panel elegí hacia qué app querés enviar (por ejemplo, si tenés las 3 abiertas, desde Illustrator podés elegir *After Effects* o *Photoshop*).
+
+### 2. Pasar diseño de Illustrator a After Effects (`AI → AE`)
+1. **(Opcional) Creá la comp exacta desde tu Mesa de trabajo**: tocá **`Comp`** para crear una composición en AE con el mismo nombre y tamaño que tu Artboard activo.
+2. En Illustrator, **seleccioná** los trazados, grupos, textos o imágenes que quieras pasar.
+3. Configurá los chips de opciones según lo que necesites:
+   - **`Split`** (activo por defecto): crea una capa separada en AE por cada elemento seleccionado. Si lo apagás, agrupa las formas simples en una sola Shape Layer.
+   - **`Anchor`** (activo por defecto): centra el punto de anclaje de cada capa en AE para animar rotación y escala desde el centro.
+   - **`Param`** (activo por defecto): convierte rectángulos, rectángulos redondeados y elipses en formas paramétricas nativas de AE (con `Size` y `Roundness` animables).
+   - **`PNG` + `1x/2x/3x`**: fuerza la exportación como imagen PNG transparente en lugar de vector (útil para efectos complejos o mallas). Los rasters se guardan automáticamente en una carpeta **`imágenes/`** junto a tu archivo `.aep`.
+4. Tocá **`Push → AE`**.
+   - **Degradados, Clipping Masks y Texto**: pasan como degradados nativos, Track Mattes Alpha (con la máscara emparentada al contenido) y capas de texto editables.
+   - **Extras**: usá **`Guides`** para copiar las guías del artboard a la comp y **`Swatches`** para crear una capa guía con los colores usados y sus `Color Controls`.
+
+### 3. Pasar diseño de Photoshop a After Effects o Illustrator (`PS → AE / AI`)
+1. En Photoshop, seleccioná una o más capas en el panel de **Capas** (formas vectoriales, texto, grupos, máscaras de recorte, píxeles o Smart Objects).
+2. Verificá que **Destino** apunte a *After Effects* (o *Illustrator*).
+3. Tocá **`Push → AE`** (o **`Push → AI`**):
+   - Las capas de **Forma** y **Texto** pasan como vectores y texto editables.
+   - Las capas de **Píxeles / Smart Objects** se exportan en PNG transparente a `<carpeta del .aep>/imágenes/`.
+   - Si tenés capas **clipeadas** (`Alt+Click` entre capas en PS), se agrupan automáticamente como **Alpha Track Matte** en AE.
+
+### 4. Flujo inverso: de After Effects a Illustrator o Photoshop (`AE → AI / PS`)
+1. En **After Effects**, posicioná el cabezal en el fotograma que quieras capturar (si la capa está animada, toma la forma/posición en ese tiempo).
+2. Seleccioná las capas de **Forma** o **Texto** en tu composición.
+3. En el panel de **Overtrucho** en AE, elegí en **Destino** *Illustrator* o *Photoshop*.
+4. Tocá **`Pull → AI`** (o **`Pull → PS`**).
+   - También podés usar **`Artboard`** / **`Doc PS`** para crear una mesa de trabajo o documento nuevo en el destino con el tamaño de tu composición.
+
+### 5. Actualizar sin perder animaciones (`Update Existing`)
+Cuando ya animaste una capa en After Effects (keyframes de `Position`, `Scale`, `Rotation`, `Trim Paths`, `Fill Color`, etc.) y querés cambiarle la forma o el color desde Illustrator o Photoshop:
+1. Editá el objeto en **Illustrator** o **Photoshop**.
+2. Activá el botón **`Update Existing`** (se ilumina en **verde agua**).
+3. **(Recomendado si la capa venía de antes o la renombraste)**: seleccioná también la(s) capa(s) destino en **After Effects** antes de apretar `Push`.
+4. Tocá **`Push → AE`**: se actualiza la geometría, color o texto **en la misma capa**, conservando todos tus keyframes, efectos y emparentamientos.
+5. Lo mismo funciona en sentido contrario (**`Pull → PS`** con **`Update Existing`** activado en AE) para actualizar capas en Photoshop sin perder sus estilos de capa ni máscaras.
+
+### 6. Acomodar el panel en tu espacio de trabajo
+Podés estirar o achicar el panel de Overtrucho libremente (hasta `58×54 px`):
+- **Panel normal**: íconos + texto.
+- **Columna angosta**: arrastrá el borde lateral para dejar solo una tira vertical de íconos.
+- **Barra horizontal**: acoplalo arriba o abajo con poca altura para usarlo como barra de herramientas horizontal.
+
+---
+
 ## Flujos soportados
 
 ### `Illustrator → After Effects` (`Push → AE`)
